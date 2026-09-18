@@ -1,0 +1,95 @@
+void main() {
+  // =========================================
+  // TASK 1: STUDENT PROFILE
+  // Variables & Data Types
+  // =========================================
+
+  String studentName = "Ali";
+  int studentAge = 20;
+  int studentId = 101;
+  double cgpa = 3.5;
+  bool isActive = true;
+
+  print("===== STUDENT PROFILE =====");
+  print("Name: $studentName");
+  print("Age: $studentAge");
+  print("Student ID: $studentId");
+  print("CGPA: $cgpa");
+  print("Active Student: $isActive");
+
+  // =========================================
+  // TASK 2: ACCESS & DISCOUNT SYSTEM
+  // if / else
+  // =========================================
+
+  double discount = 0;
+
+  print("\n===== ACCESS & DISCOUNT =====");
+
+  if (studentAge >= 18) {
+    print("Access Granted");
+
+    if (isActive == true && cgpa >= 3.0) {
+      discount = 10;
+      print("You get a 10% discount.");
+    } else {
+      print("You do not get a discount.");
+    }
+  } else {
+    print("Access Denied");
+  }
+
+  // =========================================
+  // TASK 3: CANTEEN MANAGEMENT
+  // Collection (Map)
+  // =========================================
+
+  Map<String, double> menu = {
+    "Burger": 250.0,
+    "Pizza": 500.0,
+    "Sandwich": 180.0,
+    "Juice": 100.0,
+    "Fries": 150.0,
+  };
+
+  print("\n===== CANTEEN MENU =====");
+
+  menu.forEach((item, price) {
+    print("$item = Rs. $price");
+  });
+
+  // =========================================
+  // TASK 4: ORDER / BILL CALCULATION
+  // Simple Beginner Version
+  // =========================================
+
+  double burgerPrice = 250;
+  double juicePrice = 100;
+
+  int burgerQuantity = 2;
+  int juiceQuantity = 1;
+
+  // Calculate item totals
+  double burgerTotal = burgerPrice * burgerQuantity;
+  double juiceTotal = juicePrice * juiceQuantity;
+
+  // Calculate total bill
+  double totalBill = burgerTotal + juiceTotal;
+
+  // Calculate discount
+  double discountAmount = totalBill * discount / 100;
+
+  // Calculate final bill
+  double finalBill = totalBill - discountAmount;
+
+  print("\n===== ORDER =====");
+  print("Burger x $burgerQuantity = Rs. $burgerTotal");
+  print("Juice x $juiceQuantity = Rs. $juiceTotal");
+
+  print("\n===== FINAL BILL =====");
+  print("Total Bill = Rs. $totalBill");
+  print("Discount = Rs. $discountAmount");
+  print("Final Bill = Rs. $finalBill");
+
+  print("\nThank you!");
+}

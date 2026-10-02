@@ -4,3 +4,4 @@
 
 <img width="1920" height="1080" alt="ss2(student app)" src="https://github.com/user-attachments/assets/21b3bba2-1e63-440c-8d2d-b29d1530315b" />
 <img width="1920" height="1080" alt="ss3(student app)" src="https://github.com/user-attachments/assets/ed96cfca-f8dc-41ea-a373-6ab1a77a1200" />
+<img width="1920" height="1080" alt="ss4(student app)" src="https://github.com/user-attachments/assets/99b773c0-96c1-4a2a-a4a4-dd8f589d5f87" />

@@ -8,3 +8,4 @@
 <img width="1920" height="1080" alt="ss5(student app)" src="https://github.com/user-attachments/assets/61a298a1-a88a-4b29-9da8-6bf06d1cca02" />
 <img width="1920" height="1080" alt="ss6(student app)" src="https://github.com/user-attachments/assets/3cd77468-905a-4ba3-af43-31b224617b6d" />
 <img width="1920" height="1080" alt="ss7(student app)" src="https://github.com/user-attachments/assets/06939129-65ba-481f-9a4c-f87e82f49e90" />
+<img width="1920" height="1080" alt="ss8(student app)" src="https://github.com/user-attachments/assets/4f9540d1-88b2-4df3-b9fc-933df3e450fe" />

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>My Medical History - Clinical PHR Timeline</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          surface: "#faf8ff",
+          "surface-container-low": "#f2f3ff",
+          "inverse-primary": "#a0c9ff",
+          "on-primary-fixed": "#001c37",
+          "secondary-fixed-dim": "#68dba9",
+          "surface-container": "#eaedff",
+          tertiary: "#522900",
+          "on-primary-container": "#8ebdf9",
+          "on-surface-variant": "#42474f",
+          "on-tertiary": "#ffffff",
+          "tertiary-container": "#733c00",
+          "on-error-container": "#93000a",
+          "inverse-on-surface": "#eef0ff",
+          primary: "#00355f",
+          "surface-container-high": "#e2e7ff",
+          "inverse-surface": "#283044",
+          outline: "#727780",
+          "on-tertiary-fixed": "#2f1500",
+          "tertiary-fixed": "#ffdcc3",
+          "surface-bright": "#faf8ff",
+          "on-surface": "#131b2e",
+          "on-error": "#ffffff",
+          "surface-dim": "#d2d9f4",
+          "on-tertiary-container": "#ffa658",
+          "secondary-container": "#82f5c1",
+          "on-tertiary-fixed-variant": "#6e3900",
+          background: "#faf8ff",
+          secondary: "#006c4a",
+          "on-secondary-container": "#00714e",
+          error: "#ba1a1a",
+          "surface-variant": "#dae2fd",
+          "error-container": "#ffdad6",
+          "surface-tint": "#2d6197",
+          "surface-container-highest": "#dae2fd",
+          "tertiary-fixed-dim": "#ffb77d",
+          "primary-fixed": "#d2e4ff",
+          "surface-container-lowest": "#ffffff",
+          "on-secondary-fixed-variant": "#005137",
+          "secondary-fixed": "#85f8c4",
+          "on-background": "#131b2e",
+          "primary-fixed-dim": "#a0c9ff",
+          "on-secondary-fixed": "#002114",
+          "on-secondary": "#ffffff",
+          "on-primary-fixed-variant": "#07497d",
+          "primary-container": "#0f4c81",
+          "outline-variant": "#c2c7d1",
+          "on-primary": "#ffffff"
+        },
+        borderRadius: {
+          DEFAULT: "0.25rem",
+          lg: "0.5rem",
+          xl: "0.75rem",
+          full: "9999px"
+        },
+        spacing: {
+          "space-xs": "0.25rem",
+          "space-xl": "1.5rem",
+          "space-sm": "0.5rem",
+          "space-md": "0.75rem",
+          "gutter-mobile": "0.75rem",
+          gutter: "1rem",
+          margin: "1.25rem",
+          "margin-mobile": "1rem",
+          "space-lg": "1rem"
+        },
+        fontFamily: {
+          "body-sm": ["Inter", "sans-serif"],
+          "body-md": ["Inter", "sans-serif"],
+          "body-lg": ["Inter", "sans-serif"],
+          "label-sm": ["Inter", "sans-serif"],
+          "label-md": ["Inter", "sans-serif"],
+          "label-lg": ["Inter", "sans-serif"],
+          "headline-sm": ["Inter", "sans-serif"],
+          "headline-md": ["Inter", "sans-serif"],
+          "headline-lg": ["Inter", "sans-serif"]
+        }
+      }
+    }
+  }
+</script><style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style></head><body class="bg-surface text-on-surface font-body-md text-body-md flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/30"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-2.5"><img alt="My Medical History App Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1X8QjEBNMEZ7S4nKWD6PWgfgZCqwp-163JwN5srIuzWFkbgCfiyTLV1DpYgwyDRGLnb14h8Loz8HGUVI3bjWeNuo7s4IEH463yCx0kXgAe9crBNQP-Dzc3A4jcU9bbH9QFpAxTxFMkb1z8g0uq7KJpSSpKzwAROipu0Cfqrje43at1W3RRdgOZTtPezz2VvsDMTsZrmiI8jwCvUOY0B7f-OFc9NJiPOoLOeMvwUe1oYRg"/><div class="flex flex-col"><div class="flex items-center gap-1.5"><span class="font-label-sm text-[10px] tracking-wider uppercase text-on-surface-variant font-semibold">PHR SYSTEM</span><span class="w-1 h-1 rounded-full bg-outline-variant"></span><span class="font-label-sm text-[10px] tracking-wider uppercase text-secondary font-semibold">HL7 / FHIR</span></div><h1 class="text-base font-bold text-on-surface tracking-tight leading-tight">Patient Encounter Timeline</h1></div></div><div class="flex items-center gap-1"><button aria-label="Notifications" class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors rounded-full relative"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2.5 right-2.5 w-1.5 h-1.5 bg-error rounded-full ring-2 ring-surface-container-lowest"></span></button><a aria-label="Account Settings" class="w-10 h-10 flex items-center justify-center ml-0.5" data-path="settings" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline-variant/60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg59thcvapXK9m2FC2woTzF-cJ7x7Lp16u2jxQaB9M8uyuVzys0Z9AIPqY7i-6o3_Uo_qZQmJMmBRFDNEerMl9_65B2na9Kb7hYSNsr0V8ZH7xjs6cczMKOG7_MopmY0mS4iaENe522iqlLZmwXfv3Bx8EqFCE2whEx4y66wEiX6yrkL9AF3CjPaLL4F4TjEiTbC0YGqzoPj7JwW5MXULBuIQjkOS9o86MgxQmOgOY"/></a></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full px-margin pb-20">
+<!-- Clinical Sub-header with EMR Sync telemetry -->
+<div class="pt-4 pb-3 flex flex-col gap-1 border-b border-outline-variant/20">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-semibold text-sm tracking-tight text-on-surface">Clinical Encounter Feed</span>
+<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-surface-variant border border-outline-variant/40">MRN #8409-281</span>
+</div>
+<div class="flex items-center gap-1.5 bg-secondary/10 px-2.5 py-0.5 rounded-full border border-secondary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-[11px] font-semibold text-secondary tracking-wide">EMR Synced</span>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant">17 Authenticated Diagnostic Records • Complete ambulatory and inpatient log</p>
+</div>
+<!-- Tactical Search & Medical Filters -->
+<div class="flex flex-col gap-2.5 mt-3.5">
+<div class="relative flex items-center w-full h-11 bg-surface-container-lowest rounded-lg border border-outline-variant/60 shadow-xs focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+<span class="material-symbols-outlined text-outline ml-3 select-none text-[19px]">search</span>
+<input class="w-full h-full bg-transparent px-2.5 font-body-sm text-xs text-on-surface placeholder:text-outline/80 focus:outline-none" id="timeline-search" placeholder="Search by ICD diagnosis, symptom, provider, Rx, or date..." type="search"/>
+<button aria-label="Audio Search" class="mr-2 w-7 h-7 rounded flex items-center justify-center text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+</button>
+</div>
+<!-- Refined Filter Pills Carousel -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 -mx-margin px-margin">
+<button class="filter-chip flex-shrink-0 h-7 px-3 rounded-full bg-primary text-on-primary font-medium text-xs shadow-xs transition-all flex items-center gap-1.5" data-filter="all">
+<span class="material-symbols-outlined text-[14px]">check</span>
+        All Encounters (17)
+      </button>
+<button class="filter-chip flex-shrink-0 h-7 px-3 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant font-medium text-xs border border-outline-variant/40 transition-all" data-filter="2026">
+        2026
+      </button>
+<button class="filter-chip flex-shrink-0 h-7 px-3 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant font-medium text-xs border border-outline-variant/40 transition-all" data-filter="2025">
+        2025
+      </button>
+<button class="filter-chip flex-shrink-0 h-7 px-3 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant font-medium text-xs border border-outline-variant/40 transition-all flex items-center gap-1" data-filter="cardiology">
+<span class="material-symbols-outlined text-[14px] text-error">ecg_heart</span>
+        Cardiology
+      </button>
+<button class="filter-chip flex-shrink-0 h-7 px-3 rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant font-medium text-xs border border-outline-variant/40 transition-all flex items-center gap-1" data-filter="labs">
+<span class="material-symbols-outlined text-[14px] text-primary">biotech</span>
+        Labs &amp; Diagnostics
+      </button>
+</div>
+</div>
+<!-- EMR Timeline Stream Architecture -->
+<div class="relative mt-5">
+<!-- Vertical Axis Stem -->
+<div class="absolute left-3 top-3 bottom-6 w-[2px] bg-outline-variant/40"></div>
+<div class="flex flex-col gap-4" id="timeline-cards-container">
+<!-- Card 1: Oct 06, 2026 - Cardiology -->
+<div class="timeline-entry relative pl-9 group">
+<!-- Timeline Axis Node -->
+<div class="absolute left-1.5 top-3.5 z-10 w-3.5 h-3.5 rounded-full bg-surface-container-lowest border-2 border-primary ring-2 ring-surface"></div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/40 p-3.5 shadow-xs transition-colors hover:border-primary/40">
+<!-- Card Meta Header -->
+<div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-surface-container-low">
+<div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[15px] text-outline">calendar_month</span>
+<span>06 Oct 2026</span>
+<span class="text-[10px] text-outline font-normal">• 10:15 AM</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-red-50 text-error border border-error/20">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+              ICD-10 I40.9 / R00.0
+            </span>
+</div>
+<!-- Doctor Header -->
+<div class="flex items-start gap-2.5 mb-2.5">
+<img class="w-10 h-10 rounded-full object-cover ring-1 ring-outline-variant/50 flex-shrink-0" data-alt="Doctor headshot of middle-aged male cardiologist in modern white coat with stethoscope, soft hospital studio lighting with calming azure accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5VQJArLV7Q9i86HChfbJTEkkQSeKyRbuw_Ag7kefmfbMimsZwsQGquvUBtxbKp5oLVfQ_wFNDuyQPqCLGGKAFfJWEk68du7kmAT7hyQkP903l1ETRiiWzeB_fPAyqh_j3KyTk14RjvBumEnsRJYM50aNE6yra22VRUa8LIVgn8kCoRo473ZkY3l4JM85rADR5tpKnFvFc1BshYT3aDtR_cXbyx36z_b36k69uUqeu"/>
+<div class="min-w-0 flex-1">
+<div class="flex items-baseline gap-1.5">
+<h2 class="text-sm font-semibold text-on-surface truncate">Dr. Ahmed Khan, MD</h2>
+<span class="text-[11px] text-outline">FACC</span>
+</div>
+<p class="text-xs text-on-surface-variant">Cardiovascular Medicine • City Medical Hospital</p>
+</div>
+</div>
+<!-- Diagnosis & Findings -->
+<div class="rounded bg-surface-container-low/60 p-2.5 mb-2.5 border border-outline-variant/30">
+<div class="text-[11px] uppercase tracking-wider font-semibold text-on-surface-variant mb-0.5">Primary Assessment</div>
+<div class="text-xs font-semibold text-on-surface">Viral Myocarditis workup / Sinus Tachycardia</div>
+<!-- Vitals Strip -->
+<div class="mt-2 pt-2 border-t border-outline-variant/20 grid grid-cols-3 gap-2 text-[11px]">
+<div>
+<span class="text-outline block text-[10px]">Blood Pressure</span>
+<span class="font-semibold text-on-surface">120/78 mmHg</span>
+</div>
+<div>
+<span class="text-outline block text-[10px]">Heart Rate</span>
+<span class="font-semibold text-on-surface">104 bpm (Rest)</span>
+</div>
+<div>
+<span class="text-outline block text-[10px]">Temperature</span>
+<span class="font-semibold text-on-surface">37.1 °C</span>
+</div>
+</div>
+</div>
+<!-- Prescribed Medicines -->
+<div class="mb-2.5">
+<div class="text-[11px] font-semibold text-outline uppercase tracking-wider mb-1.5">Medications Prescribed</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-surface-container text-on-surface border border-outline-variant/30 font-medium">
+<span class="material-symbols-outlined text-[13px] text-secondary">pill</span>
+                Metoprolol Tartrate 25mg BID
+              </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-surface-container text-on-surface border border-outline-variant/30 font-medium">
+<span class="material-symbols-outlined text-[13px] text-secondary">pill</span>
+                Ibuprofen 400mg TID PRN
+              </span>
+</div>
+</div>
+<!-- Diagnostic Attachments -->
+<div class="mb-3">
+<div class="text-[11px] font-semibold text-outline uppercase tracking-wider mb-1.5">Diagnostic Reports &amp; Orders</div>
+<div class="grid grid-cols-2 gap-2">
+<a class="flex items-center gap-2 p-1.5 rounded bg-surface border border-outline-variant/40 hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] text-error">picture_as_pdf</span>
+<div class="min-w-0">
+<p class="text-[11px] font-medium text-on-surface truncate">ECG Report.pdf</p>
+<p class="text-[10px] text-outline">Normal Axis, Sinus</p>
+</div>
+</a>
+<a class="flex items-center gap-2 p-1.5 rounded bg-surface border border-outline-variant/40 hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px] text-primary">biotech</span>
+<div class="min-w-0">
+<p class="text-[11px] font-medium text-on-surface truncate">Troponin I Panel</p>
+<p class="text-[10px] text-secondary font-medium">&lt;0.01 ng/mL (Normal)</p>
+</div>
+</a>
+</div>
+</div>
+<!-- Footer Action -->
+<div class="pt-2 border-t border-surface-container-low flex items-center justify-between">
+<span class="text-[11px] text-secondary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+              Verified Encounter
+            </span>
+<button class="inline-flex items-center gap-1 text-xs text-primary font-semibold hover:underline">
+              View Encounter Summary
+              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Sep 18, 2026 - Allergy & Immunology -->
+<div class="timeline-entry relative pl-9 group">
+<div class="absolute left-1.5 top-3.5 z-10 w-3.5 h-3.5 rounded-full bg-surface-container-lowest border-2 border-secondary ring-2 ring-surface"></div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/40 p-3.5 shadow-xs transition-colors hover:border-secondary/40">
+<div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-surface-container-low">
+<div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[15px] text-outline">calendar_month</span>
+<span>18 Sep 2026</span>
+<span class="text-[10px] text-outline font-normal">• 02:40 PM</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-surface-variant border border-outline-variant/30">
+              ICD-10 J30.1
+            </span>
+</div>
+<div class="flex items-start gap-2.5 mb-2.5">
+<img class="w-10 h-10 rounded-full object-cover ring-1 ring-outline-variant/50 flex-shrink-0" data-alt="Professional portrait of a female immunologist with blonde pulled-back hair wearing eyeglasses and clinical lab coat in a warm daylight clinic environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW8tp8Bn-RHmdJ2pTcEVtjJNLZfG3vKX8TXqG02rgb0dIGEWmB_7M4qwPWeFGIMnftAf4wo0bUPJHBFN_8e4C3Ofpe979K1qtcwdwD3UGw_MjHlRSH_Tmgcy8473bpg6IrrR8IZvXpjd1AUR3sKUPAQ-tzEl3scCz6fCxo8Yi9HkwUt172-zX-Yz32eOSZXWMM2V2EQcPF8so_VfRTmLlF-smIrx1JuPv7SlQ6z7Ph"/>
+<div class="min-w-0 flex-1">
+<div class="flex items-baseline gap-1.5">
+<h2 class="text-sm font-semibold text-on-surface truncate">Dr. Elena Rostova, MD, PhD</h2>
+</div>
+<p class="text-xs text-on-surface-variant">Allergy &amp; Immunology • St. Jude Wellness</p>
+</div>
+</div>
+<div class="rounded bg-surface-container-low/60 p-2.5 mb-2.5 border border-outline-variant/30">
+<div class="text-[11px] uppercase tracking-wider font-semibold text-on-surface-variant mb-0.5">Primary Assessment</div>
+<div class="text-xs font-semibold text-on-surface">Seasonal Allergic Rhinitis (Moderate Persistent)</div>
+<div class="text-[11px] text-on-surface-variant mt-1 leading-relaxed">IgE ImmunoCAP panel confirmed elevated reactivity to ragweed and timothy grass. Nasal turbinates edematous, non-obstructive.</div>
+</div>
+<div class="mb-2.5">
+<div class="text-[11px] font-semibold text-outline uppercase tracking-wider mb-1.5">Regimen &amp; Pharmacotherapy</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-surface-container text-on-surface border border-outline-variant/30 font-medium">
+<span class="material-symbols-outlined text-[13px] text-secondary">spray</span>
+                Fluticasone Propionate 50mcg (1 spray/nostril daily)
+              </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs bg-surface-container text-on-surface border border-outline-variant/30 font-medium">
+<span class="material-symbols-outlined text-[13px] text-secondary">pill</span>
+                Levocetirizine 5mg Nocturnal
+              </span>
+</div>
+</div>
+<div class="mb-3">
+<div class="text-[11px] font-semibold text-outline uppercase tracking-wider mb-1.5">Diagnostics &amp; Panels</div>
+<div class="p-2 rounded bg-surface border border-outline-variant/40 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">checklist</span>
+<span class="text-xs font-medium text-on-surface">Inhalation Allergen Panel (32 Antigens)</span>
+</div>
+<span class="text-[11px] font-semibold text-error">Class 3 (Positive)</span>
+</div>
+</div>
+<div class="pt-2 border-t border-surface-container-low flex items-center justify-between">
+<span class="text-[11px] text-secondary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+              Follow-up in 12 Weeks
+            </span>
+<button class="inline-flex items-center gap-1 text-xs text-primary font-semibold hover:underline">
+              View Encounter Summary
+              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Aug 04, 2026 - Orthopedic Surgery -->
+<div class="timeline-entry relative pl-9 group">
+<div class="absolute left-1.5 top-3.5 z-10 w-3.5 h-3.5 rounded-full bg-surface-container-lowest border-2 border-primary ring-2 ring-surface"></div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/40 p-3.5 shadow-xs transition-colors hover:border-primary/40">
+<div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-surface-container-low">
+<div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[15px] text-outline">calendar_month</span>
+<span>04 Aug 2026</span>
+<span class="text-[10px] text-outline font-normal">• 11:30 AM</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-surface-variant border border-outline-variant/30">
+              ICD-10 M22.41
+            </span>
+</div>
+<div class="flex items-start gap-2.5 mb-2.5">
+<img class="w-10 h-10 rounded-full object-cover ring-1 ring-outline-variant/50 flex-shrink-0" data-alt="Friendly male orthopedic surgeon specialist in blue medical scrubs smiling with warm natural clinic backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyaNbdUTT8E8jZEs1RBef3Pl8mlt7xqz7Ga2n0uXduXrtUCISSFKEbJ4__m-JOIbyXF47ZH76qtEdblZd-mLw5MQYA2wNLNeG1XhLJ_Vod9UcjVEa-8OdGZfmRTieJD3DbNQX9cCQWaQz4A2lFpisU6nxGKUBAr-Uh05swsXBQBIQTLIEet3GmYjisrQ3bOnM6YGPlpa9Q0wC-1ZcWKefcWwWUCrZqH84O9wHz1XxJ"/>
+<div class="min-w-0 flex-1">
+<div class="flex items-baseline gap-1.5">
+<h2 class="text-sm font-semibold text-on-surface truncate">Dr. Marcus Vance, MD</h2>
+<span class="text-[11px] text-outline">FAAOS</span>
+</div>
+<p class="text-xs text-on-surface-variant">Orthopedic Surgery • Metro Care Clinic</p>
+</div>
+</div>
+<div class="rounded bg-surface-container-low/60 p-2.5 mb-2.5 border border-outline-variant/30">
+<div class="text-[11px] uppercase tracking-wider font-semibold text-on-surface-variant mb-0.5">Primary Assessment</div>
+<div class="text-xs font-semibold text-on-surface">Right Patellar Tendinopathy (Post-traumatic)</div>
+<div class="text-[11px] text-on-surface-variant mt-1 leading-relaxed">Focal proximal tendon thickening without full-thickness disruption. Intact ACL/PCL complexes and menisci.</div>
+</div>
+<div class="mb-3">
+<div class="text-[11px] font-semibold text-outline uppercase tracking-wider mb-1.5">Imaging &amp; Care Directives</div>
+<div class="space-y-1.5">
+<div class="p-2 rounded bg-surface border border-outline-variant/40 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">radiology</span>
+<div>
+<p class="text-xs font-medium text-on-surface">MRI Right Knee (Non-contrast)</p>
+<p class="text-[10px] text-outline">Accession #ORD-77190</p>
+</div>
+</div>
+<span class="text-[11px] font-medium text-secondary">Complete</span>
+</div>
+<div class="p-2 rounded bg-surface border border-outline-variant/40 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline">sports_gymnastics</span>
+<div>
+<p class="text-xs font-medium text-on-surface">Physical Therapy Order (12 Sessions)</p>
+<p class="text-[10px] text-outline">Eccentric quadriceps loading &amp; patellar taping</p>
+</div>
+</div>
+<span class="text-[11px] font-medium text-primary">Referred</span>
+</div>
+</div>
+</div>
+<div class="pt-2 border-t border-surface-container-low flex items-center justify-between">
+<span class="text-[11px] text-secondary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+              Physical Rx Synced
+            </span>
+<button class="inline-flex items-center gap-1 text-xs text-primary font-semibold hover:underline">
+              View Encounter Summary
+              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4: May 12, 2026 - Family Medicine Preventive -->
+<div class="timeline-entry relative pl-9 group">
+<div class="absolute left-1.5 top-3.5 z-10 w-3.5 h-3.5 rounded-full bg-surface-container-lowest border-2 border-secondary ring-2 ring-surface"></div>
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/40 p-3.5 shadow-xs transition-colors hover:border-secondary/40">
+<div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-surface-container-low">
+<div class="flex items-center gap-1.5 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[15px] text-outline">calendar_month</span>
+<span>12 May 2026</span>
+<span class="text-[10px] text-outline font-normal">• 09:00 AM</span>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-secondary border border-secondary/20">
+              ICD-10 Z00.00
+            </span>
+</div>
+<div class="flex items-start gap-2.5 mb-2.5">
+<img class="w-10 h-10 rounded-full object-cover ring-1 ring-outline-variant/50 flex-shrink-0" data-alt="Reassuring female primary care physician in white coat holding medical tablet, warm wood-panelled office background with soft bokeh" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOd08ZNax5Daiq3zQ3iURGmB1f5Adwm_ba8xneqEGvEIK4oeGakIwVxORNV9JTOr5IP90ZGBM2_w5K3Yt2lmaIdMRkbkra5Acl2rvfJGtVFnZ2D23poFcsUJZqWoGYrWu8cX1n9eHF7gWs50fsNZNglXyeVMoDJDzH6z5-j5goRo0CYG3XogDQgn-MTK8v3LYZ9_1KJpa9eb3sAhy8_KC9cPwr4mlz4KoQwgh86FmF"/>
+<div class="min-w-0 flex-1">
+<div class="flex items-baseline gap-1.5">
+<h2 class="text-sm font-semibold text-on-surface truncate">Dr. Sarah Jenkins, MD</h2>
+<span class="text-[11px] text-outline">ABFM</span>
+</div>
+<p class="text-xs text-on-surface-variant">Family Medicine • Northside Family Health</p>
+</div>
+</div>
+<div class="rounded bg-surface-container-low/60 p-2.5 mb-2.5 border border-outline-variant/30">
+<div class="text-[11px] uppercase tracking-wider font-semibold text-on-surface-variant mb-0.5">Clinical Service</div>
+<div class="text-xs font-semibold text-on-surface">Annual Comprehensive Preventive Exam</div>
+<!-- Vitals Strip -->
+<div class="mt-2 pt-2 border-t border-outline-variant/20 grid grid-cols-3 gap-2 text-[11px]">
+<div>
+<span class="text-outline block text-[10px]">Blood Pressure</span>
+<span class="font-semibold text-on-surface">118/76 mmHg</span>
+</div>
+<div>
+<span class="text-outline block text-[10px]">Resting Pulse</span>
+<span class="font-semibold text-on-surface">68 bpm</span>
+</div>
+<div>
+<span class="text-outline block text-[10px]">BMI</span>
+<span class="font-semibold text-on-surface">22.4 kg/m²</span>
+</div>
+</div>
+</div>
+<div class="mb-3">
+<div class="text-[11px] font-semibold text-outline uppercase tracking-wider mb-1.5">Completed Screenings &amp; Routine Immunizations</div>
+<div class="space-y-1.5">
+<div class="p-2 rounded bg-surface border border-outline-variant/40 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">lab_profile</span>
+<span class="text-xs font-medium text-on-surface">Comprehensive Metabolic Panel (CMP) + Lipid Profile</span>
+</div>
+<span class="text-[11px] font-semibold text-secondary">All Within Limits</span>
+</div>
+<div class="p-2 rounded bg-surface border border-outline-variant/40 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">vaccines</span>
+<span class="text-xs font-medium text-on-surface">Tdap Booster (Adacel 0.5mL IM)</span>
+</div>
+<span class="text-[11px] font-semibold text-secondary">Administered</span>
+</div>
+</div>
+</div>
+<div class="pt-2 border-t border-surface-container-low flex items-center justify-between">
+<span class="text-[11px] text-secondary font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+              Lab Results Normal
+            </span>
+<button class="inline-flex items-center gap-1 text-xs text-primary font-semibold hover:underline">
+              View Encounter Summary
+              <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State Handler -->
+<div class="hidden flex-col items-center justify-center text-center p-space-xl mt-4 bg-surface-container-lowest rounded-lg border border-outline-variant/30" id="timeline-empty-state">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-outline mb-2">
+<span class="material-symbols-outlined text-[26px]">folder_off</span>
+</div>
+<h3 class="text-sm font-semibold text-on-surface">No clinical encounters match query</h3>
+<p class="text-xs text-on-surface-variant max-w-xs mt-1">Refine your ICD code, diagnosis keyword, or provider search criteria.</p>
+<button class="mt-3 px-3 py-1.5 rounded-md bg-surface-container text-primary font-medium text-xs border border-outline-variant/40 hover:bg-surface-container-high transition-colors" id="reset-search-btn">
+      Reset Medical Filters
+    </button>
+</div>
+<!-- Persistent Primary Clinical Action Button -->
+<div class="fixed right-margin bottom-20 z-40">
+<button aria-label="Log Clinical Encounter" class="flex items-center gap-1.5 h-12 px-4 rounded-full bg-primary text-on-primary shadow-lg hover:bg-primary-container active:scale-95 transition-all focus:outline-none ring-1 ring-white/20" id="log-visit-btn">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="text-xs font-semibold tracking-wide">Log Encounter</span>
+</button>
+</div>
+<!-- Client Filtering Engine -->
+<script>
+    (function() {
+      const searchInput = document.getElementById('timeline-search');
+      const cardsContainer = document.getElementById('timeline-cards-container');
+      const emptyState = document.getElementById('timeline-empty-state');
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const resetBtn = document.getElementById('reset-search-btn');
+
+      function filterTimeline() {
+        const query = searchInput.value.toLowerCase().trim();
+        const entries = cardsContainer.querySelectorAll('.timeline-entry');
+        let visibleCount = 0;
+
+        entries.forEach(entry => {
+          const text = entry.textContent.toLowerCase();
+          if (text.includes(query)) {
+            entry.style.display = 'block';
+            visibleCount++;
+          } else {
+            entry.style.display = 'none';
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptyState.classList.remove('hidden');
+          emptyState.classList.add('flex');
+        } else {
+          emptyState.classList.add('hidden');
+          emptyState.classList.remove('flex');
+        }
+      }
+
+      searchInput.addEventListener('input', filterTimeline);
+
+      function activateChip(activeChip) {
+        filterChips.forEach(c => {
+          c.classList.remove('bg-primary', 'text-on-primary', 'shadow-xs');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/40');
+        });
+        activeChip.classList.add('bg-primary', 'text-on-primary', 'shadow-xs');
+        activeChip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/40');
+      }
+
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterTimeline();
+        const allChip = document.querySelector('[data-filter="all"]');
+        if (allChip) activateChip(allChip);
+      });
+
+      filterChips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          activateChip(chip);
+          const filterVal = chip.dataset.filter;
+          if (filterVal === 'all') {
+            searchInput.value = '';
+          } else if (filterVal === 'labs') {
+            searchInput.value = 'panel';
+          } else {
+            searchInput.value = filterVal;
+          }
+          filterTimeline();
+        });
+      });
+    })();
+  </script>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-md border-t border-outline-variant/30" data-active-classes="text-primary font-semibold"><div class="h-16 flex items-center justify-around px-space-xs max-w-md mx-auto"><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] min-w-[44px] py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="text-[11px] font-medium mt-0.5">Home</span></a><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] min-w-[44px] py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="doctors" href="#"><span class="material-symbols-outlined text-[22px]">stethoscope</span><span class="text-[11px] font-medium mt-0.5">Care Team</span></a><a aria-current="page" class="flex-1 flex flex-col items-center justify-center min-h-[44px] min-w-[44px] py-1 transition-colors text-primary font-semibold" data-path="history" href="#"><span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">clinical_notes</span><span class="text-[11px] font-semibold mt-0.5">Encounters</span></a><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] min-w-[44px] py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="reports" href="#"><span class="material-symbols-outlined text-[22px]">description</span><span class="text-[11px] font-medium mt-0.5">Diagnostics</span></a><a class="flex-1 flex flex-col items-center justify-center min-h-[44px] min-w-[44px] py-1 text-on-surface-variant hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[22px]">settings</span><span class="text-[11px] font-medium mt-0.5">Settings</span></a></div></nav></body></html>

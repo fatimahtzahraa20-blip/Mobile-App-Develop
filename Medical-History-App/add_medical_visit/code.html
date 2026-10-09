@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-tertiary": "#ffffff", "on-secondary-container": "#00714e", "surface-container-lowest": "#ffffff", "on-secondary-fixed": "#002114", "surface-variant": "#dae2fd", "on-tertiary-fixed": "#2f1500", "surface": "#faf8ff", "surface-dim": "#d2d9f4", "on-error-container": "#93000a", "inverse-on-surface": "#eef0ff", "on-primary-fixed": "#001c37", "primary-container": "#0f4c81", "background": "#faf8ff", "surface-container-low": "#f2f3ff", "on-tertiary-fixed-variant": "#6e3900", "surface-bright": "#faf8ff", "inverse-surface": "#283044", "surface-container": "#eaedff", "secondary": "#006c4a", "on-primary": "#ffffff", "tertiary-fixed-dim": "#ffb77d", "on-secondary-fixed-variant": "#005137", "secondary-container": "#82f5c1", "on-error": "#ffffff", "secondary-fixed-dim": "#68dba9", "secondary-fixed": "#85f8c4", "error-container": "#ffdad6", "on-primary-fixed-variant": "#07497d", "outline-variant": "#c2c7d1", "on-background": "#131b2e", "tertiary-container": "#733c00", "on-tertiary-container": "#ffa658", "tertiary-fixed": "#ffdcc3", "inverse-primary": "#a0c9ff", "on-primary-container": "#8ebdf9", "primary-fixed": "#d2e4ff", "surface-container-highest": "#dae2fd", "tertiary": "#522900", "surface-container-high": "#e2e7ff", "on-surface": "#131b2e", "primary": "#00355f", "on-surface-variant": "#42474f", "error": "#ba1a1a", "on-secondary": "#ffffff", "outline": "#727780", "surface-tint": "#2d6197", "primary-fixed-dim": "#a0c9ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xs": "0.25rem", "space-md": "0.75rem", "gutter": "1rem", "space-lg": "1rem", "margin-mobile": "1rem", "space-xl": "1.5rem", "margin": "1.25rem", "gutter-mobile": "0.75rem", "space-sm": "0.5rem" }, fontFamily: { "data-metric": ["Inter"], "body-md": ["Inter"], "headline-md": ["Inter"], "headline-lg-mobile": ["Inter"], "label-lg": ["Inter"], "headline-sm": ["Inter"], "body-sm": ["Inter"], "label-sm": ["Inter"], "headline-lg": ["Inter"], "body-lg": ["Inter"], "body-md-medium": ["Inter"], "label-md": ["Inter"] }, fontSize: { "data-metric": ["22px", { "lineHeight": "26px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-sm": ["17px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }], "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.06em", "fontWeight": "600" }], "headline-lg": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400" }], "body-md-medium": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "500" }], "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-14 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[22px]">arrow_back_ios_new</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface truncate max-w-[200px]">Add Medical Visit</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Contextual actions" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">share</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 pb-20 px-gutter-mobile bg-surface min-h-screen flex flex-col"><div class="flex flex-col w-full pb-6 space-y-4">
+<!-- Step Indicator -->
+<div class="bg-surface-container-lowest rounded-xl p-3 shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary">Step 3 of 4</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Next: Rx & Final Review</span>
+</div>
+<div class="flex items-center justify-between text-left">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Visit Info & Diagnostics</h2>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-semibold">In Progress</span>
+</div>
+<!-- Step Track -->
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden flex">
+<div class="bg-secondary h-full w-1/4"></div>
+<div class="bg-secondary h-full w-1/4 ml-0.5"></div>
+<div class="bg-primary h-full w-1/4 ml-0.5"></div>
+<div class="bg-surface-container-high h-full w-1/4 ml-0.5"></div>
+</div>
+<div class="grid grid-cols-4 gap-1 pt-0.5 text-center font-label-sm text-label-sm text-on-surface-variant">
+<span class="text-secondary font-medium">1. Doctor</span>
+<span class="text-secondary font-medium">2. Location</span>
+<span class="text-primary font-bold">3. Clinical</span>
+<span class="text-outline">4. Review</span>
+</div>
+</div>
+<!-- Step 1 Compact Summary Pill -->
+<div class="bg-surface-container-low rounded-lg p-2.5 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">stethoscope</span>
+</div>
+<div class="min-w-0 flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-secondary font-bold">Attending Clinician</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+</div>
+<p class="font-body-md-medium text-body-md-medium text-on-surface truncate">Dr. Ahmed Khan, MD</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Cardiologist • City Medical Hospital</p>
+</div>
+</div>
+<button class="px-2.5 py-1 bg-surface-container-lowest text-primary rounded-md font-label-md text-label-md shrink-0 shadow-sm active:bg-surface-container transition-colors" type="button">
+      Change
+    </button>
+</div>
+<!-- Step 2 Location Card -->
+<div class="bg-surface-container-lowest rounded-xl p-3 shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">local_hospital</span>
+<span class="font-label-md text-label-md uppercase tracking-wide">Facility & Encounter Point</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">verified</span> GPS Verified
+      </span>
+</div>
+<div class="flex gap-3 items-center">
+<!-- Mini Map Box -->
+<div class="w-20 h-20 rounded-lg bg-cover bg-center shrink-0 relative overflow-hidden bg-surface-container" data-location="City Medical Hospital, 742 Evergreen Terrace, Pavilion B" style="background-image: url('https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg')">
+<div class="absolute inset-0 bg-primary/10 flex items-center justify-center">
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[14px]">pin_drop</span>
+</div>
+</div>
+</div>
+<div class="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+<div>
+<p class="font-body-md-medium text-body-md-medium text-on-surface">Pavilion B • 3rd Floor Suite 312</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">742 Evergreen Terrace, Medical District</p>
+</div>
+<div class="flex items-center gap-2 mt-1">
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container-low px-1.5 py-0.5 rounded">In-Person Outpatient</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Room B-34</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Step 3: Visit Information Form Section -->
+<div class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm space-y-3.5">
+<div class="flex items-center justify-between pb-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary rounded-full"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Encounter Parameters</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline">SEC 10.3</span>
+</div>
+<!-- Date and Time Grid -->
+<div class="grid grid-cols-2 gap-2.5">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase text-on-surface-variant font-medium">Visit Date</label>
+<div class="bg-surface-container-low px-3 py-2 rounded-lg flex items-center justify-between">
+<span class="font-body-md-medium text-body-md-medium text-on-surface">Oct 06, 2026</span>
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase text-on-surface-variant font-medium">Visit Time</label>
+<div class="bg-surface-container-low px-3 py-2 rounded-lg flex items-center justify-between">
+<span class="font-body-md-medium text-body-md-medium text-on-surface">10:15 AM</span>
+<span class="material-symbols-outlined text-[18px] text-primary">schedule</span>
+</div>
+</div>
+</div>
+<!-- Reason for Visit -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase text-on-surface-variant font-medium">Chief Complaint / Reason</label>
+<div class="bg-surface-container-low px-3 py-2.5 rounded-lg flex items-center">
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none" type="text" value="Follow-up on palpitations & post-viral fatigue"/>
+</div>
+</div>
+<!-- Reported Symptoms Tags -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm uppercase text-on-surface-variant font-medium">Reported Symptoms</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 Selected</span>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+          Palpitations
+          <button class="text-on-surface-variant hover:text-error ml-0.5" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+          Fatigue
+          <button class="text-on-surface-variant hover:text-error ml-0.5" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-md text-label-md">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          Mild Dyspnea
+          <button class="text-on-surface-variant hover:text-error ml-0.5" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<button class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-primary-fixed text-on-primary-fixed font-label-md text-label-md hover:bg-primary-fixed-dim transition-colors" type="button">
+<span class="material-symbols-outlined text-[14px]">add</span> Add Symptom
+        </button>
+</div>
+</div>
+<!-- Primary Clinical Diagnosis (ICD-10) -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm uppercase text-on-surface-variant font-medium">Primary Clinical Diagnosis</label>
+<span class="font-label-sm text-label-sm text-primary font-bold">ICD-10 Validated</span>
+</div>
+<div class="bg-surface-container-low px-3 py-2 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0">search</span>
+<span class="font-body-md-medium text-body-md-medium text-on-surface truncate">Viral Myocarditis workup / Sinus Tachycardia</span>
+</div>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-primary text-on-primary shrink-0 font-mono">I40.9</span>
+</div>
+<div class="flex items-center gap-1.5 px-1 pt-0.5">
+<span class="material-symbols-outlined text-[13px] text-secondary">check_circle</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mapped to CMS Hierarchical Condition Category (HCC 96)</span>
+</div>
+</div>
+<!-- Doctor's Clinical / SOAP Notes -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm uppercase text-on-surface-variant font-medium">Doctor's SOAP Notes</label>
+<span class="font-label-sm text-label-sm text-outline">Encrypted eHR</span>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg">
+<textarea class="w-full bg-transparent font-body-sm text-body-sm text-on-surface focus:outline-none resize-none leading-relaxed" placeholder="Type clinical findings..." rows="3">Subjective: Patient describes 3-week episodic racing heart sensations post-URI.
+Objective: Afebrile, BP 118/76, Auscultation S1/S2 clear, no murmurs.
+Assessment: Post-viral autonomic reactivity; rule out persistent subacute myocarditis.
+Plan: Continue low-dose beta blocker, check baseline Holter & Troponin I.</textarea>
+</div>
+</div>
+</div>
+<!-- Prescribed Medicines Section (Section 10 Step 4) -->
+<div class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary rounded-full"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Prescribed Medicines</h3>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant">2 Line Items</span>
+</div>
+<!-- Medicine Card 1 -->
+<div class="bg-surface-container-low rounded-lg p-3 space-y-2">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-1.5">
+<h4 class="font-body-md-medium text-body-md-medium text-on-surface font-bold">Metoprolol Tartrate</h4>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-secondary-container text-on-secondary-container font-semibold">Active Rx</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Beta-1 Adrenergic Receptor Blocker</p>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<button class="p-1 hover:text-primary" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="p-1 hover:text-error" type="button"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-1.5 text-center bg-surface-container-lowest rounded-md p-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Dosage</span>
+<span class="font-body-md-medium text-body-md-medium text-on-surface font-semibold">25mg</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Freq</span>
+<span class="font-body-md-medium text-body-md-medium text-on-surface font-semibold">Twice daily (BID)</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Duration</span>
+<span class="font-body-md-medium text-body-md-medium text-on-surface font-semibold">30 Days</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant pt-0.5">
+<div class="flex items-center gap-1 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">restaurant</span>
+<span>After Meal</span>
+</div>
+<div class="flex items-center gap-1 font-body-sm text-body-sm text-secondary">
+<span class="material-symbols-outlined text-[15px]">vital_signs</span>
+<span class="font-medium">Monitor resting HR</span>
+</div>
+</div>
+</div>
+<!-- Medicine Card 2 -->
+<div class="bg-surface-container-low rounded-lg p-3 space-y-2">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-1.5">
+<h4 class="font-body-md-medium text-body-md-medium text-on-surface font-bold">Ibuprofen</h4>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-variant text-on-primary-fixed-variant font-semibold">PRN</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Nonsteroidal Anti-inflammatory (NSAID)</p>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<button class="p-1 hover:text-primary" type="button"><span class="material-symbols-outlined text-[16px]">edit</span></button>
+<button class="p-1 hover:text-error" type="button"><span class="material-symbols-outlined text-[16px]">delete</span></button>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-1.5 text-center bg-surface-container-lowest rounded-md p-2">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Dosage</span>
+<span class="font-body-md-medium text-body-md-medium text-on-surface font-semibold">400mg</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Freq</span>
+<span class="font-body-md-medium text-body-md-medium text-on-surface font-semibold">As needed</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Duration</span>
+<span class="font-body-md-medium text-body-md-medium text-on-surface font-semibold">5 Days</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant pt-0.5">
+<div class="flex items-center gap-1 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">restaurant</span>
+<span>With Meal</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Anti-inflammatory regimen</span>
+</div>
+</div>
+<!-- Add Medicine Action -->
+<button class="w-full py-2.5 rounded-lg bg-surface-container-high text-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 hover:bg-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span> + Add Another Medicine
+    </button>
+</div>
+<!-- Diagnostic Tests & Orders Entry (Section 11) -->
+<div class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary rounded-full"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Diagnostic Orders & Tests</h3>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-bold">1 Recorded</span>
+</div>
+<!-- Diagnostic Test Card -->
+<div class="bg-surface-container-low rounded-lg p-3 space-y-2">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">ecg_heart</span>
+</div>
+<div>
+<h4 class="font-body-md-medium text-body-md-medium text-on-surface">12-Lead Resting ECG</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Conducted: 06 Oct 2026 • 10:30 AM</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-semibold">Normal</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-md flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface">Result: <strong class="font-medium text-on-surface">Normal Sinus Rhythm (HR 104 bpm)</strong></span>
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+</div>
+<!-- Attached Report Pill -->
+<div class="flex items-center justify-between bg-surface-container px-2.5 py-1.5 rounded-md text-on-surface">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-error">picture_as_pdf</span>
+<span class="font-label-md text-label-md truncate">ECG_06Oct_DiagnosticLead.pdf</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant shrink-0">(1.2 MB)</span>
+</div>
+<button class="text-primary hover:text-primary-container p-1" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Upload Diagnostic Report Action -->
+<button class="w-full py-2.5 rounded-lg bg-surface-container-high text-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 hover:bg-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">upload_file</span> + Upload Test Report (PDF / Image)
+    </button>
+</div>
+<!-- Prescription Document Attachment (Section 12) -->
+<div class="bg-surface-container-lowest rounded-xl p-3.5 shadow-sm space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-4 bg-primary rounded-full"></span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Prescription Document</h3>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono">1 Signed Copy</span>
+</div>
+<!-- Document Preview Card -->
+<div class="bg-surface-container-low rounded-lg p-2.5 flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<!-- Scanned Thumbnail Placeholder -->
+<div class="w-14 h-16 rounded-md bg-surface-container-lowest relative overflow-hidden shrink-0 shadow-sm flex items-center justify-center">
+<img class="object-cover w-full h-full opacity-90" data-alt="Close up clinical document scan of an authentic prescription page with blue hospital letterhead and physician handwritten signature, clean medical lighting, sharp vector fidelity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDLrch8xQ0bOa0pxRjZj4qv3mlxEMTX90T-65BzBjw3gRkmDO5PFgntaAcv9GM3pDllLWVj4xHftig30-qCVG4uu9ZlPjV-IhNy5dIGTV8sW8pkOxXf1vvdGaSDh-thHgTpQDmMdVhdoqnlKCiQRMMdisWSwtJuuWwQcQ28KXQsA0P6UvID1ZrtUwk4FKjIh6JH80R3NJnodT8TtCxvEXb-BjioBufgLzrSGOg8UMi"/>
+<div class="absolute bottom-0 inset-x-0 bg-primary/80 py-0.5 flex justify-center">
+<span class="font-label-sm text-label-sm text-on-primary">PDF</span>
+</div>
+</div>
+<div class="min-w-0 flex flex-col justify-center">
+<p class="font-body-md-medium text-body-md-medium text-on-surface truncate">DrKhan_Prescription_Oct2026.pdf</p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2.4 MB • Tamper-proof Hash Valid</span>
+<div class="flex items-center gap-1 mt-1 text-secondary">
+<span class="material-symbols-outlined text-[13px]">verified_user</span>
+<span class="font-label-sm text-label-sm font-semibold">Clinician E-Signed</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1 shrink-0">
+<button class="px-2 py-1 rounded bg-surface-container text-primary font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" type="button">View</button>
+<button class="px-2 py-1 rounded bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors" type="button">Replace</button>
+<button class="px-2 py-1 rounded bg-surface-container text-error font-label-sm text-label-sm hover:bg-error-container transition-colors" type="button">Delete</button>
+</div>
+</div>
+</div>
+<!-- Clinical Review & Audit Notice -->
+<div class="p-3 bg-surface-container-low rounded-xl flex items-start gap-2.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5">verified</span>
+<p class="font-body-sm text-body-sm leading-relaxed">
+      This encounter record complies with HL7 FHIR US-Core Release 4.0.1. Once saved, diagnostic telemetry and medications will synchronize with your longitudinal health timeline.
+    </p>
+</div>
+</div></main><aside class="fixed bottom-0 w-full z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-2px_10px_rgba(0,0,0,0.05)]"><div class="h-16 px-gutter flex items-center justify-between gap-space-md"><button class="h-11 px-space-lg rounded-lg bg-surface-container text-on-surface font-label-lg text-label-lg hover:bg-surface-container-high transition-colors" onclick="history.back()" type="button">Cancel</button><button class="h-11 flex-1 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg shadow-sm hover:bg-primary-container transition-colors flex items-center justify-center gap-space-xs" type="button"><span class="material-symbols-outlined text-[18px]">check_circle</span>Confirm & Save</button></div></aside></body></html>

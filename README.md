@@ -12,3 +12,5 @@
 
 <img width="1920" height="877" alt="home-page(medical)" src="https://github.com/user-attachments/assets/0e361fe8-b56d-4e64-bc3e-37eb313fde27" />
 
+<img width="1920" height="877" alt="home-page2(medical)" src="https://github.com/user-attachments/assets/59982403-f9cc-4a5e-81c1-3c645130b17a" />
+

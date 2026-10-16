@@ -6,6 +6,15 @@ import '../services/medical_repository.dart';
 class MedicalProvider extends ChangeNotifier {
   final MedicalRepository _repository = MedicalRepository();
 
+  MedicalProvider() {
+    loadDataFromSupabase();
+  }
+
+  Future<void> loadDataFromSupabase() async {
+    await _repository.initData();
+    notifyListeners();
+  }
+
   List<MedicalVisit> get visits => _repository.visits;
   List<Doctor> get doctors => _repository.doctors;
   List<MedicineItem> get medicines => _repository.medicines;
@@ -17,18 +26,18 @@ class MedicalProvider extends ChangeNotifier {
   int get medicineCount => _repository.medicineCount;
   int get reportCount => _repository.reportCount;
 
-  void addVisit(MedicalVisit visit) {
-    _repository.addVisit(visit);
+  Future<void> addVisit(MedicalVisit visit) async {
+    await _repository.addVisit(visit);
     notifyListeners();
   }
 
-  void updateVisit(MedicalVisit visit) {
-    _repository.updateVisit(visit);
+  Future<void> updateVisit(MedicalVisit visit) async {
+    await _repository.updateVisit(visit);
     notifyListeners();
   }
 
-  void deleteVisit(String id) {
-    _repository.deleteVisit(id);
+  Future<void> deleteVisit(String id) async {
+    await _repository.deleteVisit(id);
     notifyListeners();
   }
 

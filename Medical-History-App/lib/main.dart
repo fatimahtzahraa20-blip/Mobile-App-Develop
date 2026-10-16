@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'providers/medical_provider.dart';
 import 'screens/home_dashboard_screen.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  // Initialize Supabase. Replace with your actual Supabase URL and anon key.
+  await Supabase.initialize(
+    url: 'https://ebprsycbpdgvafgkkfly.supabase.co',
+    publishableKey: 'sb_publishable_KKUnjARd2sAkgUF1rK2zfg_bCvBYOmz',
+  );
+
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => MedicalProvider()),
+        ChangeNotifierProvider(create: (_) => MedicalProvider()..loadDataFromSupabase()),
       ],
       child: const MedicalHistoryApp(),
     ),

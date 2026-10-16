@@ -1,5 +1,10 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:share_plus/share_plus.dart';
 import '../providers/medical_provider.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -115,75 +120,91 @@ class SettingsScreen extends StatelessWidget {
                 const Text('Data Management', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF00288E))),
                 const SizedBox(height: 12),
                 OutlinedButton.icon(
-                  onPressed: () {
+                  onPressed: () async {
                     final jsonExport = provider.exportData();
-                    showDialog(
-                      context: context,
-                      builder: (ctx) => AlertDialog(
-                        title: const Text('Exported Medical Records'),
-                        content: SizedBox(
-                          width: double.maxFinite,
-                          child: SingleChildScrollView(
-                            child: SelectableText(jsonExport, style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
-                          ),
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(ctx),
-                            child: const Text('Close'),
+                    try {
+                      await Share.shareXFiles(
+                        [
+                          XFile.fromData(
+                            utf8.encode(jsonExport),
+                            name: 'medical_history_backup.json',
+                            mimeType: 'application/json',
                           ),
                         ],
-                      ),
-                    );
+                        text: 'Medical History Records Backup (.json)',
+                      );
+                    } catch (_) {
+                      if (context.mounted) {
+                        showDialog(
+                          context: context,
+                          builder: (ctx) => AlertDialog(
+                            title: const Text('Exported Medical Records'),
+                            content: SizedBox(
+                              width: double.maxFinite,
+                              child: SingleChildScrollView(
+                                child: SelectableText(jsonExport, style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
+                              ),
+                            ),
+                            actions: [
+                              TextButton.icon(
+                                onPressed: () {
+                                  Clipboard.setData(ClipboardData(text: jsonExport));
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(content: Text('Copied export JSON to clipboard!')),
+                                  );
+                                },
+                                icon: const Icon(Icons.copy, size: 16),
+                                label: const Text('Copy JSON'),
+                              ),
+                              TextButton(
+                                onPressed: () => Navigator.pop(ctx),
+                                child: const Text('Close'),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                    }
                   },
                   icon: const Icon(Icons.download, color: Color(0xFF00288E)),
                   label: Text('Export Medical Records', style: TextStyle(color: textColor)),
                 ),
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
-                  onPressed: () {
-                    final textController = TextEditingController();
-                    showDialog(
-                      context: context,
-                      builder: (ctx) => AlertDialog(
-                        title: const Text('Import Backup File'),
-                        content: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Text('Paste your exported JSON backup data below to restore medical records:'),
-                            const SizedBox(height: 12),
-                            TextField(
-                              controller: textController,
-                              maxLines: 5,
-                              decoration: const InputDecoration(
-                                border: OutlineInputBorder(),
-                                hintText: '{"visits": [...]}',
-                              ),
+                  onPressed: () async {
+                    try {
+                      FilePickerResult? result = await FilePicker.platform.pickFiles(
+                        type: FileType.custom,
+                        allowedExtensions: ['json'],
+                      );
+
+                      if (result != null) {
+                        String? jsonString;
+                        if (result.files.single.bytes != null) {
+                          jsonString = utf8.decode(result.files.single.bytes!);
+                        } else if (result.files.single.path != null) {
+                          final file = File(result.files.single.path!);
+                          jsonString = await file.readAsString();
+                        }
+
+                        if (jsonString != null && context.mounted) {
+                          final success = provider.importData(jsonString);
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(success
+                                  ? 'Medical records imported successfully from file!'
+                                  : 'Import failed: Invalid JSON file format.'),
                             ),
-                          ],
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Navigator.pop(ctx),
-                            child: const Text('Cancel'),
-                          ),
-                          ElevatedButton(
-                            onPressed: () {
-                              final success = provider.importData(textController.text);
-                              Navigator.pop(ctx);
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(success
-                                      ? 'Medical records imported successfully!'
-                                      : 'Import failed: Invalid JSON format.'),
-                                ),
-                              );
-                            },
-                            child: const Text('Import'),
-                          ),
-                        ],
-                      ),
-                    );
+                          );
+                        }
+                      }
+                    } catch (e) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('File import error: $e')),
+                        );
+                      }
+                    }
                   },
                   icon: const Icon(Icons.upload, color: Color(0xFF006A61)),
                   label: Text('Import Backup File', style: TextStyle(color: textColor)),

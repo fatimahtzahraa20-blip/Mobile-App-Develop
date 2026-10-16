@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../models/medical_models.dart';
 
 class DoctorProfileScreen extends StatelessWidget {
@@ -83,10 +84,16 @@ class DoctorProfileScreen extends StatelessWidget {
               width: double.infinity,
               height: 50,
               child: ElevatedButton.icon(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('Calling ${doctor.name} at ${doctor.phone}...')),
-                  );
+                onPressed: () async {
+                  final uri = Uri.parse('tel:${doctor.phone}');
+                  if (await canLaunchUrl(uri)) {
+                    await launchUrl(uri);
+                  }
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('Calling ${doctor.name} at ${doctor.phone}...')),
+                    );
+                  }
                 },
                 icon: const Icon(Icons.call, color: Colors.white),
                 label: const Text('Call Doctor', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white)),

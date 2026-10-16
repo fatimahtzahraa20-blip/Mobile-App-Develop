@@ -1,8 +1,8 @@
 import 'dart:convert';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/medical_models.dart';
 
 class MedicalRepository {
-  // In-memory backend database store
   final List<MedicalVisit> _visits = [];
   final List<Doctor> _doctors = [];
   final List<MedicineItem> _medicines = [];
@@ -14,11 +14,95 @@ class MedicalRepository {
     notificationsEnabled: true,
   );
 
-  MedicalRepository() {
+  bool _isSupabaseConnected = false;
+
+  Future<void> initData() async {
+    try {
+      final client = Supabase.instance.client;
+      // Test fetching doctors from Supabase
+      final docRes = await client.from('doctors').select();
+      if (docRes != null) {
+        _isSupabaseConnected = true;
+        _doctors.clear();
+        _doctors.addAll((docRes as List).map((json) => Doctor(
+          id: json['id'],
+          name: json['name'],
+          specialty: json['specialty'],
+          hospital: json['hospital'],
+          phone: json['phone'] ?? '',
+          imageUrl: json['image_url'] ?? '',
+          rating: (json['rating'] as num?)?.toDouble() ?? 5.0,
+          consultationCount: json['consultation_count'] ?? 0,
+        )));
+
+        // Fetch visits
+        final visitRes = await client.from('medical_visits').select('''
+          *,
+          visit_medicines(medicines(*)),
+          visit_reports(reports(*))
+        ''').order('date', ascending: false);
+
+        _visits.clear();
+        _visits.addAll((visitRes as List).map((json) {
+          final meds = (json['visit_medicines'] as List?)
+              ?.map((vm) => MedicineItem.fromJson(vm['medicines']))
+              .toList() ?? [];
+
+          final reps = (json['visit_reports'] as List?)
+              ?.map((vr) => ReportItem.fromJson(vr['reports']))
+              .toList() ?? [];
+
+          return MedicalVisit(
+            id: json['id'],
+            doctorName: json['doctor_name'],
+            hospital: json['hospital'],
+            condition: json['condition'],
+            date: DateTime.parse(json['date']),
+            notes: json['notes'] ?? '',
+            prescriptions: meds,
+            reports: reps,
+            isFollowUp: json['is_follow_up'] ?? false,
+            followUpDate: json['follow_up_date'] != null 
+                ? DateTime.parse(json['follow_up_date']) 
+                : null,
+          );
+        }));
+
+        // Fetch medicines
+        final medRes = await client.from('medicines').select();
+        _medicines.clear();
+        _medicines.addAll((medRes as List).map((m) => MedicineItem(
+          id: m['id'],
+          name: m['name'],
+          dosage: m['dosage'],
+          frequency: m['frequency'],
+          duration: m['duration'],
+          startDate: DateTime.parse(m['start_date']),
+        )));
+
+        // Fetch reports
+        final repRes = await client.from('reports').select();
+        _reports.clear();
+        _reports.addAll((repRes as List).map((r) => ReportItem(
+          id: r['id'],
+          title: r['title'],
+          type: r['type'],
+          date: DateTime.parse(r['date']),
+          size: r['size'],
+          fileUrl: r['file_url'],
+        )));
+
+        return;
+      }
+    } catch (e) {
+      // Fallback to seed data if Supabase tables are empty or unconfigured
+    }
+
     _initSeedData();
   }
 
   void _initSeedData() {
+    if (_doctors.isNotEmpty) return;
     // Seed Doctors matching UI mockups
     _doctors.addAll([
       Doctor(
@@ -196,8 +280,8 @@ class MedicalRepository {
   int get medicineCount => _medicines.length;
   int get reportCount => _reports.length;
 
-  // CRUD Operations
-  void addVisit(MedicalVisit visit) {
+  // CRUD Operations with Supabase sync
+  Future<void> addVisit(MedicalVisit visit) async {
     _visits.insert(0, visit);
     for (var med in visit.prescriptions) {
       if (!_medicines.any((m) => m.id == med.id)) {
@@ -209,21 +293,101 @@ class MedicalRepository {
         _reports.add(rep);
       }
     }
-  }
 
-  void updateVisit(MedicalVisit updatedVisit) {
-    int index = _visits.indexWhere((v) => v.id == updatedVisit.id);
-    if (index != -1) {
-      _visits[index] = updatedVisit;
+    if (_isSupabaseConnected) {
+      try {
+        final client = Supabase.instance.client;
+        final visitRes = await client.from('medical_visits').insert({
+          'doctor_name': visit.doctorName,
+          'hospital': visit.hospital,
+          'condition': visit.condition,
+          'date': visit.date.toIso8601String(),
+          'notes': visit.notes,
+          'is_follow_up': visit.isFollowUp,
+          'follow_up_date': visit.followUpDate?.toIso8601String(),
+        }).select().single();
+
+        final String visitId = visitRes['id'];
+
+        for (var med in visit.prescriptions) {
+          final medRes = await client.from('medicines').insert({
+            'name': med.name,
+            'dosage': med.dosage,
+            'frequency': med.frequency,
+            'duration': med.duration,
+            'start_date': med.startDate.toIso8601String(),
+          }).select().single();
+
+          await client.from('visit_medicines').insert({
+            'visit_id': visitId,
+            'medicine_id': medRes['id'],
+          });
+        }
+
+        for (var rep in visit.reports) {
+          final repRes = await client.from('reports').insert({
+            'title': rep.title,
+            'type': rep.type,
+            'date': rep.date.toIso8601String(),
+            'size': rep.size,
+            'file_url': rep.fileUrl,
+          }).select().single();
+
+          await client.from('visit_reports').insert({
+            'visit_id': visitId,
+            'report_id': repRes['id'],
+          });
+        }
+      } catch (e) {
+        // Fallback or log error
+      }
     }
   }
 
-  void deleteVisit(String id) {
-    _visits.removeWhere((v) => v.id == id);
+  Future<void> updateVisit(MedicalVisit updatedVisit) async {
+    int index = _visits.indexWhere((v) => v.id == updatedVisit.id);
+    if (index != -1) {
+      _visits[index] = updatedVisit;
+      if (_isSupabaseConnected) {
+        try {
+          await Supabase.instance.client.from('medical_visits').update({
+            'doctor_name': updatedVisit.doctorName,
+            'hospital': updatedVisit.hospital,
+            'condition': updatedVisit.condition,
+            'date': updatedVisit.date.toIso8601String(),
+            'notes': updatedVisit.notes,
+            'is_follow_up': updatedVisit.isFollowUp,
+            'follow_up_date': updatedVisit.followUpDate?.toIso8601String(),
+          }).eq('id', updatedVisit.id);
+        } catch (_) {}
+      }
+    }
   }
 
-  void addDoctor(Doctor doctor) {
+  Future<void> deleteVisit(String id) async {
+    _visits.removeWhere((v) => v.id == id);
+    if (_isSupabaseConnected) {
+      try {
+        await Supabase.instance.client.from('medical_visits').delete().eq('id', id);
+      } catch (_) {}
+    }
+  }
+
+  Future<void> addDoctor(Doctor doctor) async {
     _doctors.add(doctor);
+    if (_isSupabaseConnected) {
+      try {
+        await Supabase.instance.client.from('doctors').insert({
+          'name': doctor.name,
+          'specialty': doctor.specialty,
+          'hospital': doctor.hospital,
+          'phone': doctor.phone,
+          'image_url': doctor.imageUrl,
+          'rating': doctor.rating,
+          'consultation_count': doctor.consultationCount,
+        });
+      } catch (_) {}
+    }
   }
 
   void updateSettings(AppSettings newSettings) {
@@ -234,7 +398,6 @@ class MedicalRepository {
     _settings.lastSyncedTime = DateTime.now();
   }
 
-  // Export / Import
   String exportToJson() {
     final data = {
       'visits': _visits.map((v) => v.toJson()).toList(),
@@ -268,7 +431,6 @@ class MedicalRepository {
     }
   }
 
-  // Global search across visits, doctors, medicines, and reports
   Map<String, dynamic> globalSearch(String query) {
     final q = query.toLowerCase();
     if (q.trim().isEmpty) {

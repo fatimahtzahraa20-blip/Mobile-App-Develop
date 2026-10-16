@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../providers/medical_provider.dart';
 import 'medical_history_screen.dart';
 import 'add_medical_visit_screen.dart';
@@ -395,10 +396,16 @@ class HomeDashboardScreen extends StatelessWidget {
                               children: [
                                 Expanded(
                                   child: OutlinedButton.icon(
-                                    onPressed: () {
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(content: Text('Opening map directions...')),
-                                      );
+                                    onPressed: () async {
+                                      final uri = Uri.parse('https://www.google.com/maps/search/?api=1&query=City+Medical+Hospital');
+                                      if (await canLaunchUrl(uri)) {
+                                        await launchUrl(uri, mode: LaunchMode.externalApplication);
+                                      }
+                                      if (context.mounted) {
+                                        ScaffoldMessenger.of(context).showSnackBar(
+                                          const SnackBar(content: Text('Opening map directions...')),
+                                        );
+                                      }
                                     },
                                     icon: const Icon(Icons.navigation, size: 16, color: Color(0xFF00288E)),
                                     label: Text('Directions', style: TextStyle(color: textColor)),
@@ -407,10 +414,16 @@ class HomeDashboardScreen extends StatelessWidget {
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: OutlinedButton.icon(
-                                    onPressed: () {
-                                      ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(content: Text('Calling clinic: +1 (555) 234-5678')),
-                                      );
+                                    onPressed: () async {
+                                      final uri = Uri.parse('tel:+15552345678');
+                                      if (await canLaunchUrl(uri)) {
+                                        await launchUrl(uri);
+                                      }
+                                      if (context.mounted) {
+                                        ScaffoldMessenger.of(context).showSnackBar(
+                                          const SnackBar(content: Text('Calling clinic: +1 (555) 234-5678')),
+                                        );
+                                      }
                                     },
                                     icon: const Icon(Icons.call, size: 16, color: Color(0xFF006A61)),
                                     label: Text('Call Clinic', style: TextStyle(color: textColor)),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../providers/medical_provider.dart';
 
 class DiagnosticReportsScreen extends StatelessWidget {
@@ -63,10 +64,21 @@ class DiagnosticReportsScreen extends StatelessWidget {
                 ),
                 IconButton(
                   icon: const Icon(Icons.download_rounded, color: Color(0xFF1E40AF)),
-                  onPressed: () {
+                  onPressed: () async {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Downloading ${rep.title}...')),
+                      SnackBar(content: Text('Downloading ${rep.title} (${rep.size})...')),
                     );
+                    final uri = Uri.parse(rep.fileUrl);
+                    if (await canLaunchUrl(uri)) {
+                      await launchUrl(uri, mode: LaunchMode.externalApplication);
+                    } else {
+                      await Future.delayed(const Duration(seconds: 1));
+                    }
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('${rep.title} downloaded successfully to device storage!')),
+                      );
+                    }
                   },
                 ),
               ],

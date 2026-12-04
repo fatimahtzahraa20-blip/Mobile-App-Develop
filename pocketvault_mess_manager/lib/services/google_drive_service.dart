@@ -1,18 +1,12 @@
 
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:extension_google_sign_in_as_googleapis_auth/extension_google_sign_in_as_googleapis_auth.dart';
 import 'package:googleapis/drive/v3.dart' as drive;
 
-
-final GoogleSignIn _googleSignIn = GoogleSignIn(
-  serverClientId: '524635606941-f2820boslgpdm93lp2ou1c0h5tmge90i.apps.googleusercontent.com',
-  scopes: [
-    drive.DriveApi.driveFileScope,
-  ],
-);
-
 class GoogleDriveService {
   final GoogleSignIn _googleSignIn = GoogleSignIn(
+    clientId: '524635606941-f2820boslgpdm93lp2ou1c0h5tmge90i.apps.googleusercontent.com',
     scopes: [
       drive.DriveApi.driveFileScope,
     ],
@@ -39,7 +33,7 @@ class GoogleDriveService {
 
       return true;
     } catch (e) {
-      print('Google Sign-In Error: $e');
+      debugPrint('Google Sign-In Error: $e');
       rethrow;
     }
   }

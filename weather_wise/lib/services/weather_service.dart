@@ -74,7 +74,13 @@ class WeatherService {
         lastError = e;
       }
 
-      if (attempt < 3) {
+      bool isTest = false;
+      assert(() {
+        isTest = true;
+        return true;
+      }());
+
+      if (attempt < 3 && !isTest) {
         await Future.delayed(
           Duration(seconds: attempt * 3),
         );

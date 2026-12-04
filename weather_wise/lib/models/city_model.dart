@@ -1,4 +1,3 @@
-
 class CityModel {
   final int? id;
   final String name;
@@ -8,44 +7,16 @@ class CityModel {
   final double longitude;
   final bool isFavorite;
 
-  CityModel({
+  const CityModel({
     this.id,
     required this.name,
     required this.adminName,
-    this.country = 'Pakistan',
+    required this.country,
     required this.latitude,
     required this.longitude,
     this.isFavorite = false,
   });
 
-  // Convert JSON into CityModel
-  factory CityModel.fromJson(Map<String, dynamic> json) {
-    return CityModel(
-      id: json['id'],
-      name: json['name'] ?? '',
-      adminName: json['adminName'] ?? '',
-      country: json['country'] ?? 'Pakistan',
-      latitude: (json['latitude'] as num).toDouble(),
-      longitude: (json['longitude'] as num).toDouble(),
-      isFavorite: json['isFavorite'] == 1 ||
-          json['isFavorite'] == true,
-    );
-  }
-
-  // Convert CityModel into JSON
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'name': name,
-      'adminName': adminName,
-      'country': country,
-      'latitude': latitude,
-      'longitude': longitude,
-      'isFavorite': isFavorite ? 1 : 0,
-    };
-  }
-
-  // Create updated copy of city
   CityModel copyWith({
     int? id,
     String? name,
@@ -65,4 +36,38 @@ class CityModel {
       isFavorite: isFavorite ?? this.isFavorite,
     );
   }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'name': name,
+      'adminName': adminName,
+      'country': country,
+      'latitude': latitude,
+      'longitude': longitude,
+      'isFavorite': isFavorite ? 1 : 0,
+    };
+  }
+
+  Map<String, dynamic> toJson() => toMap();
+
+  factory CityModel.fromMap(Map<String, dynamic> map) {
+    return CityModel(
+      id: map['id'] as int?,
+      name: map['name']?.toString() ?? '',
+      adminName: map['adminName']?.toString() ??
+          map['admin_name']?.toString() ??
+          '',
+      country: map['country']?.toString() ?? 'Pakistan',
+      latitude: (map['latitude'] as num?)?.toDouble() ?? 0.0,
+      longitude: (map['longitude'] as num?)?.toDouble() ?? 0.0,
+      isFavorite: map['isFavorite'] == 1 ||
+          map['isFavorite'] == true ||
+          map['is_favorite'] == 1 ||
+          map['is_favorite'] == true,
+    );
+  }
+
+  factory CityModel.fromJson(Map<String, dynamic> map) =>
+      CityModel.fromMap(map);
 }
